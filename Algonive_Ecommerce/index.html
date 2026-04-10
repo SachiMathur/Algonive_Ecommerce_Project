@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Premium Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>🛒 MyStore</h2>
+    <input type="text" id="search" placeholder="Search products..." onkeyup="searchProduct()">
+</div>
+
+<h1>Featured Products</h1>
+
+<!-- FILTER -->
+<select onchange="filterPrice(this.value)">
+    <option value="all">All</option>
+    <option value="low">Below ₹30,000</option>
+    <option value="high">Above ₹30,000</option>
+</select>
+
+<div class="products" id="productList">
+
+    <div class="card" data-price="25000">
+        <img src="https://via.placeholder.com/200">
+        <h2>Smartphone</h2>
+        <p class="price">₹25,000</p>
+        <input type="number" id="qty1" value="1" min="1">
+        <button onclick="addToCart('Smartphone', 25000, 'qty1')">Add</button>
+    </div>
+
+    <div class="card" data-price="55000">
+        <img src="https://via.placeholder.com/200">
+        <h2>Laptop</h2>
+        <p class="price">₹55,000</p>
+        <input type="number" id="qty2" value="1" min="1">
+        <button onclick="addToCart('Laptop', 55000, 'qty2')">Add</button>
+    </div>
+
+</div>
+
+<!-- CART -->
+<div class="cart-box">
+    <h2>🛍 Cart</h2>
+    <ul id="cart"></ul>
+    <h3>Total: ₹<span id="total">0</span></h3>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
